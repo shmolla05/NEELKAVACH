@@ -140,7 +140,12 @@ export function stepRoverSimulation(
     (rightRpm / 60) * safeDt * state.encoder.ticksPerRev,
   );
 
-  const isMoving = state.direction !== 'stopped' && state.targetSpeedMs > 0;
+  const isMoving =
+    (state.direction === 'forward' ||
+      state.direction === 'reverse' ||
+      state.direction === 'left' ||
+      state.direction === 'right') &&
+    (leftRpm !== 0 || rightRpm !== 0);
   const motorState = isMoving ? 'active' : 'idle';
   const loadScale = isMoving ? 0.8 + state.targetSpeedMs * 3.1 : 0;
 
@@ -151,7 +156,11 @@ export function stepRoverSimulation(
     ? Number((-0.7 + cosWave * 1.5).toFixed(1))
     : Number((-0.8 + cosWave * 0.1).toFixed(1));
   const yawRate =
-    state.direction === 'left' ? -14.5 : state.direction === 'right' ? 14.5 : wave * 0.25;
+    isMoving && state.direction === 'left'
+      ? -14.5
+      : isMoving && state.direction === 'right'
+      ? 14.5
+      : wave * 0.25;
   const nextYaw = Number(((state.imu.yawDeg + yawRate * safeDt + 360) % 360).toFixed(1));
 
   const nextSegmentId =
