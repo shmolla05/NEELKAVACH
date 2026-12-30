@@ -3,12 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ControlProvider } from './context/ControlContext';
+import { ControlProvider, useControl } from './context/ControlContext';
 import { CockpitHeader } from './components/cockpit/CockpitHeader';
 import { CameraPanel } from './components/cockpit/CameraPanel';
 import { RoverControlPanel } from './components/cockpit/RoverControlPanel';
 import { CompactPipelineMap } from './components/cockpit/CompactPipelineMap';
 import { TelemetryStrip } from './components/cockpit/TelemetryStrip';
+import { MappingWorkspace } from './components/mapping/MappingWorkspace';
 
 function SingleScreenCockpit() {
   return (
@@ -38,10 +39,18 @@ function SingleScreenCockpit() {
   );
 }
 
+function WorkspaceRouter() {
+  const { activePage } = useControl();
+  if (activePage === 'pipeline-mapping') {
+    return <MappingWorkspace />;
+  }
+  return <SingleScreenCockpit />;
+}
+
 export default function App() {
   return (
     <ControlProvider>
-      <SingleScreenCockpit />
+      <WorkspaceRouter />
     </ControlProvider>
   );
 }

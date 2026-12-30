@@ -122,3 +122,12 @@ input[type="range"].nk-slider:disabled::-moz-range-thumb {
     transition-duration: 0.01ms !important;
   }
 }
+
+.nk-geo-drawing .leaflet-overlay-pane,
+.nk-geo-drawing .leaflet-overlay-pane *,
+.nk-geo-drawing .leaflet-marker-pane,
+.nk-geo-drawing .leaflet-marker-pane *,
+.nk-geo-drawing .leaflet-shadow-pane,
+.nk-geo-drawing .leaflet-popup-pane {
+  pointer-events: none !important;
+}

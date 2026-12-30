@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Clock,
   Cpu,
+  Map as MapIcon,
   OctagonAlert,
   PauseCircle,
   Radio,
@@ -45,7 +46,7 @@ function HeaderLinkCell({
 }
 
 export function CockpitHeader() {
-  const { activeSession, rover, currentTime } = useControl();
+  const { activeSession, rover, currentTime, setActivePage } = useControl();
 
   const dateStr = currentTime.toLocaleDateString('en-GB', {
     day: '2-digit',
@@ -140,6 +141,16 @@ export function CockpitHeader() {
             SIMULATED DATA
           </span>
         </div>
+
+        {/* Workspace Switch: Mapping Workspace */}
+        <button
+          type="button"
+          onClick={() => setActivePage('pipeline-mapping')}
+          className="inline-flex items-center gap-1.5 h-8 px-2.5 ml-2 rounded-[6px] bg-[#00A99D] hover:bg-[#008F85] text-white text-[11.5px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150"
+        >
+          <MapIcon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+          <span>Mapping</span>
+        </button>
 
         {/* Live Clock */}
         <div className="flex items-center gap-2 pl-3.5 ml-2 border-l border-white/15 h-8 text-xs whitespace-nowrap shrink-0">
