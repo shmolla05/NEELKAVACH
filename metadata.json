@@ -1,0 +1,6 @@
+{
+  "name": "NEELKAVACH — Pipeline Inspection Control",
+  "description": "Industrial control-station dashboard for NEELKAVACH, an AI-IoT-enabled in-pipe robotic system for water pipeline inspection, defect detection, relative mapping, and maintenance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
